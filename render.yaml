@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: agentic-analytics-backend
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    plan: free
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8090"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agentic-analytics-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: MCP_API_KEY
+        generateValue: true
+      - key: MCP_ENABLED
+        value: "true"
+      - key: LLM_PROVIDER
+        value: "auto"
+      - key: LLM_USE_MOCK
+        value: "false"
+      - key: ADMIN_EMAIL
+        value: "admin@agentic.com"
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: agentic-analytics-db
+    plan: free
+    databaseName: agentic
+    databaseUser: agentic_user
