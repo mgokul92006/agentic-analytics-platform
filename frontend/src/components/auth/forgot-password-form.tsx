@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -83,13 +84,13 @@ export function ForgotPasswordForm() {
           </div>
         </CardContent>
         <CardFooter className="flex justify-center">
-          <a
-            href="/login"
+          <Link
+            to="/login"
             className="inline-flex items-center text-sm text-primary hover:underline"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to sign in
-          </a>
+          </Link>
         </CardFooter>
       </Card>
     )
@@ -130,10 +131,10 @@ export function ForgotPasswordForm() {
             )}
           </Button>
           <p className="text-center text-sm text-muted-foreground">
-            <a href="/login" className="text-primary hover:underline">
+            <Link to="/login" className="text-primary hover:underline">
               <ArrowLeft className="mr-1 inline h-4 w-4" />
               Back to sign in
-            </a>
+            </Link>
           </p>
         </CardFooter>
       </form>
