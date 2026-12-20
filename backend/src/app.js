@@ -18,12 +18,37 @@ const activityRouter = require("./routes/activity");
 const notificationsRouter = require("./routes/notifications");
 const mcpRouter = require("./routes/mcp");
 
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  const allowed = [...(settings.CORS_ORIGINS || [])];
+  if (settings.FRONTEND_URL && !allowed.includes(settings.FRONTEND_URL)) {
+    allowed.push(settings.FRONTEND_URL);
+  }
+  for (const entry of allowed) {
+    if (entry === "*" || entry === origin) return true;
+    if (entry.includes("*")) {
+      const escaped = entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+      if (new RegExp(`^${escaped}$`).test(origin)) return true;
+    }
+  }
+  // Allow all Vercel deployment/preview URLs for this frontend project
+  if (/^https:\/\/agentic-analytics-platform-frontend(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin)) {
+    return true;
+  }
+  return false;
+}
+
 function createApp() {
   const app = express();
 
   app.use(
     cors({
-      origin: settings.CORS_ORIGINS,
+      origin(origin, callback) {
+        if (isAllowedOrigin(origin)) {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      },
       credentials: true,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       allowedHeaders: ["Content-Type", "Authorization", "X-API-Key"],
